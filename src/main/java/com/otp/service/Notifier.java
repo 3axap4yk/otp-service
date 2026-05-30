@@ -119,14 +119,25 @@ public class Notifier {
 
     private boolean sendTelegram(String chatId, String code) {
         try {
+            // проверка: доступен ли api.telegram.org
+            InetAddress.getByName("api.telegram.org");
+
             String token = Env.get("TG_BOT_TOKEN");
+            if (token == null || token.isBlank()) {
+                log.warn("Telegram token not configured");
+                return false;
+            }
+
             String msg = URLEncoder.encode("🔐 Your code: " + code, StandardCharsets.UTF_8);
             String url = String.format("https://api.telegram.org/bot%s/sendMessage?chat_id=%s&text=%s",
                     token, chatId, msg);
 
-            HttpClient client = HttpClient.newHttpClient();
+            HttpClient client = HttpClient.newBuilder()
+                    .connectTimeout(java.time.Duration.ofSeconds(5))
+                    .build();
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(url))
+                    .timeout(java.time.Duration.ofSeconds(10))
                     .GET()
                     .build();
 
@@ -135,9 +146,12 @@ public class Notifier {
                 log.info("🤖 Telegram sent to chat_id={}", chatId);
                 return true;
             } else {
-                log.warn("Telegram API error: {}", response.statusCode());
+                log.warn("Telegram API error: {} | Body: {}", response.statusCode(), response.body());
                 return false;
             }
+        } catch (UnknownHostException e) {
+            log.warn("Telegram API unreachable (no DNS/internet)");
+            return false;
         } catch (Exception e) {
             log.error("Telegram error", e);
             return false;
