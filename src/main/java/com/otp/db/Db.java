@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import java.sql.Connection;
 import java.sql.SQLException;
 
+// Управление пулом соединений к PostgreSQL через HikariCP
 public class Db {
     private static final Logger log = LoggerFactory.getLogger(Db.class);
     private static HikariDataSource dataSource;
