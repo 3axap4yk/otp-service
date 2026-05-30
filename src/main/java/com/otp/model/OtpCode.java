@@ -3,6 +3,7 @@ package com.otp.model;
 import com.otp.model.Enums.OtpStatus;
 import java.time.LocalDateTime;
 
+// модель OTP-кода: хэш, статус, срок жизни, привязка к пользователю
 public class OtpCode {
     private final Long id;
     private final Long userId;

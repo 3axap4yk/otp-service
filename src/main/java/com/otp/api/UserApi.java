@@ -12,6 +12,7 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
+// Пользовательские эндпоинты: генерация и валидация OTP-кодов
 public class UserApi implements HttpHandler {
     private static final Logger log = LoggerFactory.getLogger(UserApi.class);
     private static final Gson gson = new Gson();

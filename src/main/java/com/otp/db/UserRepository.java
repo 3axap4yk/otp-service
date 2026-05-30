@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import java.sql.*;
 import java.util.*;
 
+// JDBC-доступ к таблице users: поиск, сохранение, удаление, список не-админов
 public class UserRepository {
     private static final Logger log = LoggerFactory.getLogger(UserRepository.class);
 

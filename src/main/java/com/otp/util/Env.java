@@ -2,6 +2,7 @@ package com.otp.util;
 
 import io.github.cdimascio.dotenv.Dotenv;
 
+// Чтение переменных окружения из файла .env
 public class Env {
     private static final Dotenv env = Dotenv.load();
 

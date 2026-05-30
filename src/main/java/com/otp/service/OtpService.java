@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
 
+// Бизнес-логика OTP: генерация кода, хэширование, проверка валидности
 public class OtpService {
     private static final Logger log = LoggerFactory.getLogger(OtpService.class);
     private final UserRepository userRepo = new UserRepository();

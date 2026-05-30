@@ -2,6 +2,7 @@ package com.otp.model;
 
 import com.otp.model.Enums.Role;
 
+// модель пользователя: id, username, passwordHash, role
 public class User {
     private final Long id;
     private final String username;

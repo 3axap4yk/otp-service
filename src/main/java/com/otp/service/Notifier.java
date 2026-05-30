@@ -16,10 +16,11 @@ import java.nio.file.*;
 import java.time.LocalDateTime;
 import java.util.Properties;
 
+// Отправка кодов через 4 канала (email, sms-эмулятор, telegram, файл) + запуск SMS-эмулятора
 public class Notifier {
     private static final Logger log = LoggerFactory.getLogger(Notifier.class);
 
-    // Запуск эмулятора SMS (вызывать из App.java)
+    // Запуск эмулятора SMS
     public static void startSmsEmulator() {
         int port = Env.getInt("SMS_PORT", 2775);
         new Thread(() -> {

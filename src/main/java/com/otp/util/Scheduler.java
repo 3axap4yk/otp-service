@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import java.time.LocalDateTime;
 import java.util.concurrent.*;
 
+// Фоновая задача: каждую минуту помечает просроченные OTP-коды как EXPIRED
 public class Scheduler {
     private static final Logger log = LoggerFactory.getLogger(Scheduler.class);
     private static final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();

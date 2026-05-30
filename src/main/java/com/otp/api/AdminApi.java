@@ -15,6 +15,7 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
+// Админ-эндпоинты: управление пользователями и конфигурацией OTP
 public class AdminApi implements HttpHandler {
     private static final Logger log = LoggerFactory.getLogger(AdminApi.class);
     private static final Gson gson = new Gson();

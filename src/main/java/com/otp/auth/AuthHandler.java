@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.Date;
 
+// Регистрация, логин и генерация JWT-токенов с проверкой роли
 public class AuthHandler {
     private static final Logger log = LoggerFactory.getLogger(AuthHandler.class);
     private static final String JWT_SECRET = Env.get("JWT_SECRET");

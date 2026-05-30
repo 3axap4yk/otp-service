@@ -9,6 +9,7 @@ import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.*;
 
+// JDBC-доступ к otp_codes и otp_config: сохранение кодов, обновление статуса
 public class OtpRepository {
     private static final Logger log = LoggerFactory.getLogger(OtpRepository.class);
 
